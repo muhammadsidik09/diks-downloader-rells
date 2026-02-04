@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Diks Downloader Reels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:#ffffff;
+  text-align:center;
+  padding:25px;
+}
+h1{
+  margin-bottom:5px;
+}
+input, select{
+  width:90%;
+  max-width:480px;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin-top:10px;
+}
+button{
+  margin-top:12px;
+  padding:12px 25px;
+  border:none;
+  border-radius:8px;
+  background:#22c55e;
+  font-weight:bold;
+  cursor:pointer;
+}
+.icons img{
+  width:38px;
+  margin:15px 8px;
+}
+a{
+  color:#22c55e;
+  display:block;
+  margin-top:15px;
+  word-break:break-all;
+}
+small{
+  display:block;
+  margin-top:25px;
+  font-size:12px;
+  color:#cbd5e1;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Diks Downloader Reels</h1>
+<p>Download Video IG, TikTok, FB, YouTube</p>
+
+<input id="url" placeholder="Tempel URL video di sini">
+
+<select id="quality">
+  <option value="hd">HD (High Quality)</option>
+  <option value="sd">SD (Standard Quality)</option>
+</select>
+
+<br>
+<button onclick="downloadVideo()">Download</button>
+
+<div class="icons">
+  <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+  <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+  <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+</div>
+
+<div id="result"></div>
+
+<small>
+⚠️ <b>Disclaimer</b><br>
+Aplikasi ini hanya untuk penggunaan pribadi.<br>
+Kami tidak menyimpan video apa pun di server.<br>
+Aplikasi ini tidak berafiliasi dengan Instagram, TikTok, Facebook, atau YouTube.<br>
+Gunakan hanya untuk konten yang Anda miliki haknya.
+</small>
+
+<script>
+async function downloadVideo(){
+  const url = document.getElementById("url").value;
+  const quality = document.getElementById("quality").value;
+
+  if(!url){
+    alert("Masukkan URL video!");
+    return;
+  }
+
+  document.getElementById("result").innerHTML = "⏳ Memproses video...";
+
+  try{
+    const api = "https://api.douyin.wtf/api?url=" + encodeURIComponent(url);
+    const res = await fetch(api);
+    const data = await res.json();
+
+    let videoLink = null;
+
+    if(data.video){
+      if(quality === "hd"){
+        videoLink = data.video.no_watermark || data.video.no_watermark_hd;
+      }else{
+        videoLink = data.video.watermark || data.video.play;
+      }
+    }
+
+    if(videoLink){
+      document.getElementById("result").innerHTML =
+        `<a href="${videoLink}" target="_blank">⬇ Download Video (${quality.toUpperCase()})</a>`;
+    }else{
+      document.getElementById("result").innerHTML = "❌ Resolusi tidak tersedia";
+    }
+  }catch(e){
+    document.getElementById("result").innerHTML = "❌ Gagal mengambil video";
+  }
+}
+</script>
+
+</body>
+</html>
